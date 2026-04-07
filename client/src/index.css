@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  font-family:
+    "Segoe UI", "SF Pro Display", "Helvetica Neue", sans-serif;
+  background: #050505;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top, rgba(229, 9, 20, 0.14), transparent 25%),
+    #050505;
+}
+
+body::-webkit-scrollbar {
+  width: 10px;
+}
+
+body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.page-shell {
+  animation: page-enter 420ms ease;
+}
+
+.fade-up {
+  animation: fade-up 560ms ease both;
+}
+
+.hero-panel {
+  position: relative;
+  background:
+    linear-gradient(115deg, rgba(3, 3, 3, 0.92), rgba(3, 3, 3, 0.55)),
+    radial-gradient(circle at right top, rgba(229, 9, 20, 0.35), transparent 38%);
+}
+
+.hero-panel::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 140px;
+  background: linear-gradient(to top, rgba(5, 5, 5, 0.95), transparent);
+  pointer-events: none;
+}
+
+.card-glow {
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.card-glow:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 22px 40px rgba(0, 0, 0, 0.28);
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
